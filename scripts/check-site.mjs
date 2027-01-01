@@ -11,14 +11,26 @@ const check = (label, passed) => checks.push([label, Boolean(passed)]);
 const calculatorOptions = [...index.matchAll(/<option\s+value=["'](\d+)["']\s+data-project=["']([^"']+)["']/gi)]
   .map((match) => `${match[2]}:${match[1]}`);
 
+const menu = await readFile(resolve(root, "menu.html"), "utf8");
+const menuLogic = await readFile(resolve(root, "assets/menu/menu.js"), "utf8");
+check("callback posts to the existing project form", menu.includes('name="form-name" value="project-request"') && menuLogic.includes("new URLSearchParams(new FormData($('contactForm')))"));
+for (const field of ["phone","estimated_total","project_quantity","desired_finish","message"]) {
+  check("callback field declared in both forms: " + field, [menu,index].every(doc=>doc.includes('name="'+field+'"')));
+}
+for (const scene of ["hall","floor","bed","bath","shower"]) {
+  const imageKey = scene + (scene === "bath" ? "-stone8" : "-v3");
+  await access(resolve(root, "assets/menu/"+imageKey+".jpg"));
+  check("room image is referenced: " + scene, menuLogic.includes(imageKey));
+}
 check("Georgian document language is declared", /<html\s+lang=["']ka["']/i.test(index));
 check("page title and meta description exist", /<title>[^<]+<\/title>/i.test(index) && /<meta\s+name=["']description["'][^>]+content=["'][^"']+/i.test(index));
 check("canonical production URL is set", /<link\s+rel=["']canonical["']\s+href=["']https:\/\/deconart\.ge\/["']/i.test(index));
 check("Open Graph and Twitter cards use og.png", /property=["']og:image["'][^>]+https:\/\/deconart\.ge\/og\.png/i.test(index) && /name=["']twitter:image["'][^>]+https:\/\/deconart\.ge\/og\.png/i.test(index));
 check("structured business data exists", /application\/ld\+json/i.test(index) && /HomeAndConstructionBusiness/.test(index));
-check("authoritative public rates and minimum are present", /კედელი — 90₾\/მ²-დან/.test(index) && /იატაკი, აბაზანა, საშხაპე[^<]+140₾\/მ²-დან/.test(index) && /რკინის კარი — 1,200₾\/ც-დან/.test(index) && /პლინტუსი — 30₾\/გრძ\.მ-დან/.test(index) && /30 მ² ან 2,500₾/.test(index));
+check("authoritative public rates and minimum are present", /კედელი — 100₾\/მ²-დან/.test(index) && /იატაკი — 160₾[^<]+220₾[^<]+140₾\/მ²-დან/.test(index) && /რკინის კარი — 950₾\/ც-დან/.test(index) && /პლინტუსი — 30₾\/გრძ\.მ-დან/.test(index) && /30 მ² ან 2,500₾/.test(index));
 check("unsupported exterior pricing is absent", !/110₾|ექსტერიერის კედელი|data-project=["']exterior["']/i.test(index));
-check("calculator uses the exact approved project/rate set", JSON.stringify(calculatorOptions) === JSON.stringify(["wall:90", "floor:140", "wet_area:140", "ceiling:140"]));
+check("calculator uses the exact approved project/rate set", JSON.stringify(calculatorOptions) === JSON.stringify(["wall:100", "floor:160", "floor:220", "wet_area:140", "ceiling:140"]));
+check("prepared wall is 140 including materials", index.includes('value="wall-prepared" data-rate="140" data-project="wall"'));
 check("calculator applies the 2500 GEL project minimum", /Math\.max\(rate \* area, 2500\)/.test(index) && /2,500₾-ის პროექტის მინიმუმი/.test(index));
 check("calculator uses decimal area without an arbitrary maximum", /id=["']calcArea["'][^>]+type=["']number["'][^>]+min=["']0\.1["'][^>]+step=["']0\.1["']/.test(index) && !/id=["']calcArea["'][^>]+max=/.test(index));
 check("calculator has no unapproved complexity surcharge", !/calcComplexity|value=["']1\.[24]["']/.test(index));
@@ -29,7 +41,9 @@ check("table collection stays a separate prelaunch interest path", /table_intere
 check("finish collection keeps the approved three and adds the three replacements", ["Silver Mist", "Linen", "Sand Veil", "Warm Stone", "Chalk Linen", "Forest Sage"].every((finish) => index.includes(finish)) && !/Sage Mist|Pearl|Glacier/.test(index));
 check("lead form keeps its Netlify identity", /<form[^>]+name=["']project-request["'][^>]+method=["']POST["'][^>]+action=["']\/thanks\.html["'][^>]+data-netlify=["']true["']/i.test(index));
 check("lead form includes honeypot", /netlify-honeypot=["']bot-field["']/i.test(index) && /name=["']bot-field["']/i.test(index));
-check("lead form captures and requires the authoritative intake fields", /id=["']leadName["'][^>]+required/i.test(index) && /id=["']leadPhone["'][^>]+required/i.test(index) && /id=["']leadSpace["'][^>]+required/i.test(index) && /id=["']leadProject["'][^>]+required/i.test(index) && /id=["']leadArea["'][^>]+name=["']project_quantity["'][^>]+required/i.test(index) && /id=["']leadLocation["'][^>]+required/i.test(index) && /id=["']leadSubstrate["'][^>]+required/i.test(index) && /id=["']leadStart["'][^>]+required/i.test(index) && /id=["']leadFinish["'][^>]+required/i.test(index) && /id=["']leadIssues["'][^>]+required/i.test(index) && /name=["']message["']/.test(index));
+check("short lead form requires only phone, name and size; the rest is optional", ["leadPhone","leadName","leadArea"].every((id) => new RegExp('id="' + id + '"[^>]+required').test(index)) && ["leadSpace","leadLocation","leadSubstrate","leadStart","leadFinish","leadIssues"].every((id) => index.includes('id="' + id + '"') && !new RegExp('id="' + id + '"[^>]+required').test(index)));
+check("payment preference is declared for Netlify and promises no approval", /name="payment_preference"/.test(index) && /თვიურ თანხას ბანკი ადასტურებს/.test(index));
+check("every hero and work render is labelled", /room-tag">ვიზუალიზაცია/.test(index) && /compare-tag right">ვიზუალიზაცია/.test(index));
 check("privacy and statutory-rights notices are present", /მონაცემთა კონტროლიორია DECON ART/.test(index) && /Netlify/.test(index) && /არ ზღუდავს მომხმარებლის კანონით მინიჭებულ უფლებებს/.test(index));
 check("photo instructions join Messenger photos to the form lead", /იგივე სახელი და ტელეფონი/.test(index) && /იგივე სახელი და ტელეფონი/.test(thanks));
 check("thank-you page is noindex and actionable", /name=["']robots["']\s+content=["']noindex["']/i.test(thanks) && /61588337703082/.test(thanks) && /tel:\+995577789990/.test(thanks));

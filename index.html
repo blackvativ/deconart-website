@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DECON ART — მიკროცემენტი თბილისში: კედელი, იატაკი და სველი ზონა</title>
-  <meta name="description" content="მიკროცემენტის კედლები, იატაკი, აბაზანა და საშხაპე თბილისში და შემოგარენში. საბაზო ფასი: კედელი 90₾/მ²-დან, იატაკი და სველი ზონა 140₾/მ²-დან.">
+  <meta name="description" content="მიკროცემენტის კედლები, იატაკი, აბაზანა და საშხაპე თბილისში და შემოგარენში. საბაზო ფასი: კედელი 100₾/მ²-დან, იატაკი 160₾/მ²-დან, სველი კედელი 140₾/მ²-დან.">
   <link rel="canonical" href="https://deconart.ge/">
   <meta name="theme-color" content="#121512">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ka_GE">
   <meta property="og:site_name" content="DECON ART">
   <meta property="og:title" content="DECON ART — მიკროცემენტი კედლისთვის, იატაკისა და სველი ზონისთვის">
-  <meta property="og:description" content="საბაზო ფასი: კედელი 90₾/მ²-დან, იატაკი და სველი ზონა 140₾/მ²-დან · თბილისი და შემოგარენი.">
+  <meta property="og:description" content="საბაზო ფასი: კედელი 100₾/მ²-დან, იატაკი 160₾/მ²-დან, სველი კედელი 140₾/მ²-დან · თბილისი და შემოგარენი.">
   <meta property="og:url" content="https://deconart.ge/">
   <meta property="og:image" content="https://deconart.ge/og.png">
   <meta property="og:image:width" content="1200">
@@ -19,12 +19,12 @@
   <meta property="og:image:alt" content="DECON ART — Microcement · Tbilisi">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DECON ART — მიკროცემენტი თბილისში">
-  <meta name="twitter:description" content="საბაზო ფასი: კედელი 90₾/მ²-დან · იატაკი და სველი ზონა 140₾/მ²-დან">
+  <meta name="twitter:description" content="საბაზო ფასი: კედელი 100₾/მ²-დან · იატაკი 160₾/მ²-დან, სველი კედელი 140₾/მ²-დან">
   <meta name="twitter:image" content="https://deconart.ge/og.png">
   <meta name="twitter:image:alt" content="DECON ART — Microcement · Tbilisi">
-  <link rel="icon" href="assets/brand/deconart-logo.png">
+  <link rel="icon" href="assets/brand/icon.png">
   <link rel="preload" href="Smartdoor-font.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/finishes/forest-sage.jpg" as="image" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/web/bath-sage.webp" imagesrcset="assets/web/bath-sage-s.webp 760w, assets/web/bath-sage.webp 1400w" imagesizes="(max-width:1000px) 94vw, 46vw" fetchpriority="high">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -212,7 +212,7 @@
       inset: 0;
       opacity: .045;
       pointer-events: none;
-      background-image: url("assets/finishes/glacier.jpg");
+      background-image: none;
       background-size: 520px auto;
       mix-blend-mode: screen;
     }
@@ -579,6 +579,143 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+    #roomCalculator{margin:38px 0;scroll-margin-top:110px}
+    #roomCalculator h3{font:inherit;font-size:22px;margin-bottom:16px}
+    .roomLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .roomLinks a{display:flex;gap:12px;align-items:center;padding:18px 15px;background:var(--white);border:1px solid #deded6;border-radius:16px;color:var(--sage-deep);text-decoration:none}
+    .roomLinks span{flex:1}
+    .roomLinks svg{width:32px;flex:none;stroke:var(--terra-dark);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+    .roomLinks a:hover,.roomLinks a:focus-visible{background:#f3e6dc;border-color:var(--terra)}
+    @media(max-width:880px){.roomLinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.roomLinks a{font-size:clamp(11px,3.3vw,15px);padding:14px 7px;gap:5px}.roomLinks svg{width:23px}}
+    .hero{min-height:auto;padding-bottom:48px}
+    .hero-grid{align-items:center;gap:40px;grid-template-columns:1fr 1fr}
+    .hero-title{font-size:clamp(48px,6vw,92px);line-height:1.02}
+    .hero-copy{padding:0}
+    .hero-art{min-height:0;border-radius:23px;box-shadow:none;background:#29312b;padding:18px}
+    .hero-art:before{display:none}
+    .sageHeader{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 0 14px}
+    .sageHeader span{font:italic 26px Georgia,serif}
+    .sageHeader small{font:12px system-ui;color:#e2dfd5}
+    #sageLab{display:flex;gap:6px}
+    #sageLab button{flex:1 1 0;min-width:0;border:0;background:transparent;position:relative;padding:0;overflow:hidden;cursor:pointer;border-radius:12px;transition:flex .28s}
+    #sageLab button[aria-pressed=true]{flex:1.7 1 0}
+    #sageLab button[aria-pressed=true]::after{content:'';position:absolute;inset:0;border:2px solid #f1efe4;border-radius:inherit}
+    #sageLab img{width:100%;height:clamp(208px,20vw,300px);object-fit:cover;display:block}
+    #sageLab span{display:flex;flex-direction:column;align-items:center;gap:4px;position:absolute;inset:auto 0 0;color:white;padding:38px 0 13px;background:linear-gradient(transparent,#1a2b21d9);font-size:13px}
+    .art{width:25px;height:25px;vertical-align:middle;flex:none}
+    .roomLinks .art{color:#3e5748;stroke:currentColor}
+    .art .clay{stroke:#c56548}
+    .hero-art .clay,.call-mini .clay,.float-button .clay{stroke:#ffb99a}
+    .hero-price-card{position:static;margin-top:13px}
+    .hero-price{padding:11px 15px;color:white;text-decoration:none}
+    .hero-price span{color:#faf9f2}
+    .hero-price span:after{content:'↗';float:right;font-size:17px;color:#ffb99a}
+    .hero-price:hover,.hero-price:focus-visible{background:#435848}
+    .hero-price svg{width:18px;margin-right:6px}
+    .hero-price strong{font-size:21px}
+    .finish-grid{margin-top:28px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto}
+    .finish-grid .finish-card:nth-child(n){grid-column:auto;grid-row:auto;aspect-ratio:2.2;margin:0}
+    @media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:26px}.hero-art{width:100%}.hero-title{font-size:clamp(40px,9vw,76px)}}
+    @media(max-width:640px){
+      .hero{padding-bottom:22px}.hero-art{padding:12px;border-radius:18px}
+      .hero-title{font-size:clamp(38px,12vw,62px)}
+      #sageLab img{height:175px}#sageLab button[aria-pressed=true]{flex:1.32 1 0}
+      #sageLab span{font-size:clamp(9px,2.65vw,12px)}
+      .hero-price{padding:10px}.hero-price strong{font-size:17px}
+      .sageHeader span{font-size:21px}.sageHeader small{font-size:11px}
+      .finish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .finish-grid .finish-card:nth-child(n){aspect-ratio:1.3}
+      .finish-label{inset:auto 5px 5px;padding:7px;font-size:12px;gap:2px}
+    }
+    /* 2027-01: room hero, real work, short lead form */
+    .field{font-size:16px;min-height:52px}
+    .hero-room{min-width:0}
+    .room-stage{position:relative;overflow:hidden;border-radius:24px;background:#29312b}
+    .room-stage>img{width:100%;height:clamp(300px,40vw,560px);object-fit:cover;transition:opacity .22s}
+    .room-stage>img.is-loading{opacity:.35}
+    .room-tag,.compare-tag{position:absolute;padding:5px 10px;border-radius:99px;background:rgba(18,21,18,.72);color:#fff;font-size:12px;line-height:1.5}
+    .room-tag{top:14px;left:14px}
+    .room-price{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(18,21,18,.84);color:#fff;text-decoration:none;font-size:14px}
+    .room-price strong{white-space:nowrap;color:#ffb99a}
+    .room-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+    .room-picks button{padding:0 0 7px;border:2px solid transparent;border-radius:14px;background:#29312b;color:#fff;overflow:hidden;cursor:pointer;font-size:12px;line-height:1.3}
+    .room-picks img{width:100%;height:auto;aspect-ratio:1.35;object-fit:cover;margin-bottom:6px}
+    .room-picks button[aria-pressed=true]{border-color:#ffb99a}
+    .room-picks span{display:block;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .work{background:var(--white)}
+    .work-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}
+    .work .section-title{font-size:clamp(36px,4.4vw,62px);line-height:1.08}
+    .compare-box{--cut:52%;position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:24px;background:#ddd6c9}
+    .compare-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .compare-real{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+    .compare-line{position:absolute;inset:0 auto 0 var(--cut);width:3px;margin-left:-1px;background:#fff}
+    .compare-line::after{content:"↔";position:absolute;top:50%;left:50%;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#121512;font:20px system-ui;transform:translate(-50%,-50%)}
+    .compare-tag{top:14px}.compare-tag.left{left:14px}.compare-tag.right{right:14px}
+    .compare-box input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+    .compare-box:focus-within{outline:3px solid var(--terra);outline-offset:3px}
+    .sage-box{margin-top:36px;color:#fff}
+    .pay-note{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;padding:14px 16px;border:1px solid var(--line-light);border-radius:14px;color:#fff;font-size:14px;line-height:1.6}
+    .pay-note strong{display:block}
+    .lead-form{scroll-margin-top:96px}
+    .coming-tag{margin-bottom:18px}
+    .step{margin-top:24px}
+    .step-title{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:16px;font-weight:650;color:#fff}
+    .step-title b{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--terra-dark);font-size:14px}
+    .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .chips button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:82px;padding:10px 4px;border:1px solid rgba(255,255,255,.26);border-radius:14px;background:transparent;color:#fff;font-size:14px;line-height:1.3;cursor:pointer}
+    .chips .art{width:28px;height:28px}.chips .clay{stroke:#ffb99a}
+    .chips button[aria-pressed=true]{background:var(--white);color:var(--ink);border-color:var(--white)}
+    .chips button[aria-pressed=true] .clay{stroke:#c56548}
+    .js .project-select{display:none}
+    .field-error{margin:8px 0 0;color:#ffb99a;font-size:14px}.field-error:empty,.lead-price:empty{display:none}
+    .area-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+    .area-row button{min-height:52px;padding:0 18px;border:1px solid rgba(255,255,255,.26);border-radius:14px;background:transparent;color:#fff;cursor:pointer}
+    .area-row button[aria-pressed=true]{background:var(--white);color:var(--ink)}
+    .lead-price{margin:10px 0 0;padding:14px 16px;border-radius:14px;background:var(--white);color:var(--ink);font-size:14px;line-height:1.5}
+    .lead-price strong{display:block;font-size:30px;line-height:1.25}
+    .pay-pick{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;border:0}
+    .pay-pick legend{padding:0;margin-bottom:10px;font-size:15px}.pay-pick small,.more-fields small{color:rgba(255,255,255,.66)}
+    .pay-pick label{position:relative;flex:1 1 auto}
+    .pay-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+    .pay-pick span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 12px;border:1px solid rgba(255,255,255,.26);border-radius:12px;font-size:14px}
+    .pay-pick input:checked+span{background:var(--white);color:var(--ink)}
+    .pay-pick input:focus-visible+span,.chips button:focus-visible,.area-row button:focus-visible,.room-picks button:focus-visible{outline:3px solid #ffb99a;outline-offset:2px}
+    .more-fields{margin-top:20px;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light)}
+    .more-fields summary{padding:16px 0;cursor:pointer}.more-fields summary small{display:block}
+    .more-fields .form-grid{padding-bottom:20px}
+    .lead-form>p,.lead-form .privacy-note{color:rgba(255,255,255,.74)}
+    .jobs-box{grid-column:1/-1;margin-top:10px;min-width:0}.jobs-box h3{margin:0 0 16px;font-size:24px}
+    .jobs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .jobs figure{position:relative;margin:0;border-radius:18px;overflow:hidden}.jobs img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+    .jobs figcaption{position:absolute;inset:auto 0 0;padding:36px 14px 12px;color:#fff;font-size:15px;background:linear-gradient(transparent,#121713d9)}
+    .process-step{display:block}.process-step summary{padding:0;display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;cursor:pointer;list-style:none}.process-step summary::-webkit-details-marker{display:none}
+    .process-step>p{margin-left:88px}.process-step summary::after{top:0}
+    .contact-link .contact-link-icon{display:grid;font-size:20px;color:#ffb99a}.contact-link .contact-link-icon svg{width:24px;height:24px}.contact-link span{color:rgba(255,255,255,.74);font-size:14px}.contact-link strong{font-size:16px;color:#fff}
+    .footer-links a{display:inline-flex;align-items:center;min-height:44px}
+    .swipe:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+    @media(max-width:1000px){.work-grid{grid-template-columns:1fr;gap:28px}}
+    @media(max-width:720px){
+      .section{padding:60px 0}
+      .hero{padding-top:92px}.hero-lead{margin-top:16px;font-size:16px}.hero-actions{margin-top:20px;gap:8px}.hero-note{display:none}
+      .hero-grid{gap:20px}.room-stage{border-radius:18px}.room-stage>img{height:auto;aspect-ratio:1.25}
+      .room-picks{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-12px;padding-inline:12px;scrollbar-width:none}
+      .room-picks button{flex:0 0 27%;scroll-snap-align:start;scroll-margin-left:12px;min-height:44px}
+      .trust-item{padding:16px 4px;display:grid;grid-template-columns:34px 1fr}.trust-item p{grid-column:2;margin-top:3px}.trust-number{margin:2px 0 0}
+      .service-card:nth-child(n){min-height:0;padding:22px}.service-card h3{font-size:30px}.service-bottom{margin-top:22px}
+      .process-sticky{display:none}.process-step{padding:18px 0}
+      .compare-box{aspect-ratio:1.15;border-radius:18px}
+      .trust-strip,.estimate,.faq-aside{display:none}
+      .swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-12px;padding-inline:12px;scroll-padding-left:12px;scrollbar-width:none}.swipe::-webkit-scrollbar{display:none}
+      .swipe>*{scroll-snap-align:start}
+      .contact-layout{gap:0}.contact-layout>div{display:contents}.contact-layout .lead-form{margin-top:26px;order:1}.contact-layout .contact-links{order:2;margin-top:28px}
+      .roomLinks a{font-size:13px}#sageLab span{font-size:12px}.lead-form .privacy-note,.service-price small{font-size:12px}
+      .jobs figure{flex:0 0 62%}.bento .service-card:nth-child(n){flex:0 0 84%;gap:0}.bento .service-card h3{font-size:26px}.bento{margin-top:28px}
+      .finish-grid .finish-card:nth-child(n){flex:0 0 42%;aspect-ratio:.8}
+      .process-step summary{grid-template-columns:34px 1fr 20px}.process-step h3{font-size:19px}.process-step summary::after{content:'+';color:var(--terra);font-size:22px;line-height:1;top:0}
+      .process-step>p{margin-left:46px}.process-step:nth-child(n){padding:0;border-top:0}.process-step summary{padding:16px 0}.process-step summary::after{top:16px}.process-step[open]{padding-bottom:16px}
+      .chips button{font-size:13px}
+      .mobile-cta{transition:transform .2s}.mobile-cta.is-away{transform:translateY(140%)}
+    }
   </style>
 </head>
 <body>
@@ -587,13 +724,15 @@
   <header class="site-header">
     <div class="container nav-shell">
       <a class="brand" href="#top" aria-label="DECON ART მთავარი">
-        <img src="assets/brand/deconart-logo.png" width="900" height="365" alt="DECON ART">
+        <img src="assets/brand/deconart-logo.webp" width="450" height="182" alt="DECON ART">
       </a>
       <nav class="nav-links" id="primaryNav" aria-label="მთავარი ნავიგაცია">
         <a href="#services">სერვისები</a>
+        <a href="#work">ნამუშევარი</a>
         <a href="#finishes">ფინიშები</a>
         <a href="#process">პროცესი</a>
         <a href="#estimate">ფასი</a>
+        <a href="menu.html">პაკეტები</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="nav-cta" href="#contact">შეფასების მოთხოვნა <span aria-hidden="true">↗</span></a>
@@ -609,18 +748,24 @@
           <h1 class="hero-title">ზედაპირი,<span class="serif">რომელიც სივრცეს ცვლის.</span></h1>
           <p class="hero-lead">მიკროცემენტის კედელი, იატაკი, აბაზანა და საშხაპე — საცხოვრებელი და კომერციული სივრცეებისთვის თბილისში და შემოგარენში.</p>
           <div class="hero-actions">
-            <a class="button button-light" href="#estimate">სავარაუდო ფასის გამოთვლა</a>
+            <a class="button button-light" href="#leadForm">მიიღეთ ფასი 1 წუთში</a>
             <a class="button button-secondary button-arrow" href="https://m.me/61588337703082" target="_blank" rel="noopener">ფოტოების გამოგზავნა</a>
           </div>
           <p class="hero-note"><span></span> შეფასებისთვის: მ² + ლოკაცია + 2–4 ფოტო</p>
         </div>
 
-        <div class="hero-art reveal" aria-label="DECON ART-ის Forest Sage მიკროცემენტის ნიმუში">
-          <img src="assets/finishes/forest-sage.jpg" width="1206" height="1800" alt="Forest Sage მიკროცემენტის ფაქტურა" fetchpriority="high">
-          <div class="hero-badge">რეალური<br>DECON ART<br>ნიმუში</div>
-          <div class="hero-price-card" aria-label="საწყისი ფასები">
-            <div class="hero-price"><span>კედელი</span><strong>90₾/მ²-დან</strong></div>
-            <div class="hero-price"><span>იატაკი / სველი ზონა</span><strong>140₾/მ²-დან</strong></div>
+        <div class="hero-room">
+          <div class="room-stage">
+            <img id="roomImage" src="assets/web/bath-sage.webp" srcset="assets/web/bath-sage-s.webp 760w, assets/web/bath-sage.webp 1400w" sizes="(max-width:1000px) 94vw, 46vw" width="1400" height="933" alt="მიკროცემენტის აბაზანა, Forest Sage — ვიზუალიზაცია" fetchpriority="high">
+            <span class="room-tag">ვიზუალიზაცია</span>
+            <a class="room-price" id="roomPrice" href="menu.html#bath"><span id="roomName">აბაზანა · Forest Sage</span><strong>ფასის გამოთვლა ↗</strong></a>
+          </div>
+          <div class="room-picks" id="roomPicks" role="group" aria-label="აირჩიეთ სივრცე">
+            <button type="button" aria-pressed="true" data-img="bath-sage" data-room="bath" data-name="აბაზანა · Forest Sage"><img src="assets/web/bath-sage-s.webp" width="760" height="506" alt=""><span>აბაზანა</span></button>
+            <button type="button" aria-pressed="false" data-img="bath-sand" data-room="bath" data-name="აბაზანა · Sand Veil"><img src="assets/web/bath-sand-s.webp" width="760" height="506" alt=""><span>სხვა ფერი</span></button>
+            <button type="button" aria-pressed="false" data-img="shower" data-room="shower" data-name="საშხაპე"><img src="assets/web/shower-s.webp" width="760" height="506" alt=""><span>საშხაპე</span></button>
+            <button type="button" aria-pressed="false" data-img="bed" data-room="bedroom" data-name="საძინებელი"><img src="assets/web/bed-s.webp" width="760" height="506" alt=""><span>საძინებელი</span></button>
+            <button type="button" aria-pressed="false" data-img="hall" data-room="wall" data-name="კედელი და ფარული კარი"><img src="assets/web/hall-s.webp" width="760" height="506" alt=""><span>კედელი</span></button>
           </div>
         </div>
       </div>
@@ -640,14 +785,16 @@
         <h2 class="section-title reveal">ერთი მასალა.<br><em>სხვადასხვა ხასიათი.</em></h2>
         <p class="section-copy reveal">კედელი, იატაკი, აბაზანა, საშხაპე, კიბე, პლინტუსი და რკინის კარი. ჭერს ვიღებთ შერჩევითად, წინასწარი ტექნიკური შეფასების შემდეგ.</p>
 
-        <div class="bento">
+        <div id="roomCalculator"><h3>გამოთვალეთ სივრცის ფასი</h3>
+<nav class="roomLinks" aria-label="სივრცის კალკულატორები"><a href="menu.html#wall"><i data-drawing="vertical"></i><span>კედელი</span>↗</a><a href="menu.html#floor"><i data-drawing="floor"></i><span>იატაკი</span>↗</a><a href="menu.html#ceiling"><i data-drawing="ceiling"></i><span>ჭერი</span>↗</a><a href="menu.html#shower"><i data-drawing="shower"></i><span>საშხაპე</span>↗</a><a href="menu.html#bath"><i data-drawing="bath"></i><span>აბაზანა</span>↗</a><a href="menu.html#bedroom"><i data-drawing="bed"></i><span>საძინებელი</span>↗</a><a href="menu.html#doors"><i data-drawing="door"></i><span>კარები</span>↗</a><a href="https://smartdoor.ge/collections/smart-home-components" target="_blank" rel="noopener noreferrer"><i data-drawing="home"></i><span>Smart Door</span>↗</a></nav></div>
+        <div class="bento swipe">
           <article class="service-card reveal">
             <span class="service-index">01 · WALL</span>
             <div>
               <h3>კედლები</h3>
               <p>საცხოვრებელი და კომერციული სივრცეებისთვის: აქცენტ-კედელი, ჰოლი, ოფისი, კაფე, ბუტიკი და შოურუმი.</p>
             </div>
-            <div class="service-bottom"><div class="service-price">90₾/მ²-დან<small>საწყისი ფასი · კედლები</small></div><span class="service-arrow" aria-hidden="true">↗</span></div>
+            <div class="service-bottom"><div class="service-price">100₾/მ²-დან<small>გასწორებით, მასალითა და პროფილებით 140₾/მ²</small></div><a class="service-arrow" href="menu.html#wall" aria-label="კედელი · ფასის გამოთვლა">↗</a></div>
           </article>
 
           <article class="service-card reveal">
@@ -656,16 +803,16 @@
               <h3>იატაკი და სველი ზონა</h3>
               <p>იატაკი, აბაზანის კედელი და იატაკი, საშხაპე ზონა — შესაბამისი საფუძვლისა და დაცვის სისტემის შეფასების შემდეგ.</p>
             </div>
-            <div class="service-bottom"><div class="service-price">140₾/მ²-დან<small>საწყისი ფასი · იატაკი / სველი ზონა</small></div><span class="service-arrow" aria-hidden="true">↗</span></div>
+            <div class="service-bottom"><div class="service-price">160₾/მ²<small>იატაკი გასწორებით 220₾/მ² · სველი კედელი 140₾/მ²</small></div><a class="service-arrow" href="menu.html#floor" aria-label="იატაკი · ფასის გამოთვლა">↗</a></div>
           </article>
 
           <article class="service-card reveal">
             <span class="service-index">03 · DETAILS</span>
             <div>
               <h3>კიბე, პლინტუსი და კარი</h3>
-              <p>რკინის კარი, კიბე, პლინტუსი და რთული დეტალები ფასდება ფორმის, სიმაღლისა და სამუშაო პირობების მიხედვით. კარის ჩარჩოს შეღებვა შეთავაზებაში ცალკე ზუსტდება.</p>
+              <p>რკინის კარი, კიბე, პლინტუსი და რთული დეტალები ფასდება ფორმის, სიმაღლისა და სამუშაო პირობების მიხედვით. კარის ჩარჩოს სამუშაოები შეთავაზებაში ცალკე ზუსტდება.</p>
             </div>
-            <div class="service-bottom"><div class="service-price">30₾/გრძ.მ<small>პლინტუსი · კარი 1,200₾/ც</small></div><span class="service-arrow" aria-hidden="true">↗</span></div>
+            <div class="service-bottom"><div class="service-price">30₾/გრძ.მ<small>პლინტუსი · რკინის კარი 950₾-დან</small></div><a class="service-arrow" href="menu.html#doors" aria-label="კარები · ფასის გამოთვლა">↗</a></div>
           </article>
 
           <article class="service-card reveal">
@@ -680,6 +827,23 @@
       </div>
     </section>
 
+    <section class="section work" id="work">
+      <div class="container work-grid">
+        <div>
+          <p class="eyebrow reveal">რეალური ობიექტი</p>
+          <h2 class="section-title reveal">ჯერ იდეა.<br><em>მერე ნამდვილი კედელი.</em></h2>
+          <p class="section-copy reveal">გადაადგილეთ ხაზი: მარცხნივ სამუშაოს რეალური ფოტოა, მარჯვნივ იმავე დერეფნის დასრულებული ხედის ვიზუალიზაცია.</p>
+        </div>
+        <div class="compare-box reveal" id="compareBox">
+          <img src="assets/web/hall.webp" width="1400" height="933" loading="lazy" alt="დერეფნის ვიზუალიზაცია">
+          <img class="compare-real" src="assets/web/real-0900.webp" width="1400" height="1050" loading="lazy" alt="მიკროცემენტის კედელი და ფარული კარი, რეალური ფოტო">
+          <span class="compare-line" aria-hidden="true"></span>
+          <span class="compare-tag left">რეალური ფოტო</span><span class="compare-tag right">ვიზუალიზაცია</span>
+          <input type="range" id="compareRange" min="0" max="100" value="52" aria-label="რეალური ფოტოსა და ვიზუალიზაციის შედარება">
+        </div>
+      </div>
+    </section>
+
     <section class="section finishes" id="finishes">
       <div class="container">
         <p class="eyebrow reveal">რეალური ნიმუშები</p>
@@ -687,13 +851,22 @@
         <p class="section-copy reveal">ეს არის ჩვენი ფიზიკური ნიმუშების ახლო კადრები. საბოლოო ტონი და ფაქტურა მოწმდება რეალურ განათებასა და ზედაპირზე.</p>
         <button class="button color-catalog-trigger reveal" id="openColorCatalog" type="button">აირჩიეთ ფერი</button>
 
-        <div class="finish-grid">
-          <figure class="finish-card reveal"><img src="assets/finishes/silver-mist.jpg" width="850" height="1850" loading="lazy" alt="Silver Mist ღია ნაცრისფერი მიკროცემენტის ნიმუში"><figcaption class="finish-label">Silver Mist <span>01</span></figcaption></figure>
-          <figure class="finish-card reveal"><img src="assets/finishes/linen.jpg" width="851" height="1800" loading="lazy" alt="Linen მიკროცემენტის ნიმუში"><figcaption class="finish-label">Linen <span>02</span></figcaption></figure>
-          <figure class="finish-card reveal"><img src="assets/finishes/sand-veil.jpg" width="1027" height="1532" loading="lazy" alt="Sand Veil ღია ბეჟი მიკროცემენტის ნიმუში"><figcaption class="finish-label">Sand Veil <span>03</span></figcaption></figure>
-          <figure class="finish-card reveal"><img src="assets/finishes/warm-stone.jpg" width="826" height="1800" loading="lazy" alt="Warm Stone მიკროცემენტის ნიმუში"><figcaption class="finish-label">Warm Stone <span>04</span></figcaption></figure>
-          <figure class="finish-card reveal"><img src="assets/finishes/chalk-linen.jpg" width="863" height="1823" loading="lazy" alt="Chalk Linen თეთრთან მიახლოებული მიკროცემენტის ნიმუში"><figcaption class="finish-label">Chalk Linen <span>05</span></figcaption></figure>
-          <figure class="finish-card reveal"><img src="assets/finishes/forest-sage.jpg" width="1206" height="1800" loading="lazy" alt="Forest Sage მიკროცემენტის ნიმუში"><figcaption class="finish-label">Forest Sage <span>06</span></figcaption></figure>
+        <div class="hero-art sage-box reveal">
+          <div class="sageHeader"><span>Forest Sage</span><small id="sageCaption" aria-live="polite">მიკროცემენტი · რეალური ნიმუში</small></div>
+          <div id="sageLab" role="group" aria-label="Forest Sage-ის სამი ვარიანტი">
+            <button type="button" aria-pressed="false" data-icon="light"><img src="assets/web/sage-light.webp" alt="Forest Sage ღია ტონის ვიზუალიზაცია"><span>ღია ტონი</span></button>
+            <button type="button" aria-pressed="true" data-icon="work"><img src="assets/web/forest-sage.webp" alt="Forest Sage მიკროცემენტის რეალური ნიმუში" loading="lazy"><span>ორიგინალი</span></button>
+            <button type="button" aria-pressed="false" data-icon="rough"><img src="assets/web/sage-rough.webp" alt="Forest Sage ხორკლიანი ფაქტურის ვიზუალიზაცია"><span>ხორკლიანი</span></button>
+          </div>
+        </div>
+
+        <div class="finish-grid swipe">
+          <figure class="finish-card reveal"><img src="assets/web/silver-mist.webp" width="850" height="1850" loading="lazy" alt="Silver Mist ღია ნაცრისფერი მიკროცემენტის ნიმუში"><figcaption class="finish-label">Silver Mist <span>01</span></figcaption></figure>
+          <figure class="finish-card reveal"><img src="assets/web/linen.webp" width="851" height="1800" loading="lazy" alt="Linen მიკროცემენტის ნიმუში"><figcaption class="finish-label">Linen <span>02</span></figcaption></figure>
+          <figure class="finish-card reveal"><img src="assets/web/sand-veil.webp" width="1027" height="1532" loading="lazy" alt="Sand Veil ღია ბეჟი მიკროცემენტის ნიმუში"><figcaption class="finish-label">Sand Veil <span>03</span></figcaption></figure>
+          <figure class="finish-card reveal"><img src="assets/web/warm-stone.webp" width="826" height="1800" loading="lazy" alt="Warm Stone მიკროცემენტის ნიმუში"><figcaption class="finish-label">Warm Stone <span>04</span></figcaption></figure>
+          <figure class="finish-card reveal"><img src="assets/web/chalk-linen.webp" width="863" height="1823" loading="lazy" alt="Chalk Linen თეთრთან მიახლოებული მიკროცემენტის ნიმუში"><figcaption class="finish-label">Chalk Linen <span>05</span></figcaption></figure>
+          <figure class="finish-card reveal"><img src="assets/web/forest-sage.webp" width="1206" height="1800" loading="lazy" alt="Forest Sage მიკროცემენტის ნიმუში"><figcaption class="finish-label">Forest Sage <span>06</span></figcaption></figure>
         </div>
         <p class="finish-note">ეკრანზე ფერი შეიძლება განსხვავდებოდეს რეალური ნიმუშისგან. საბოლოო არჩევანი გააკეთეთ ფიზიკური ნიმუშის და ობიექტის განათების შეფასების შემდეგ.</p>
       </div>
@@ -707,16 +880,16 @@
         <div class="process-layout">
           <div class="process-sticky reveal">
             <div class="process-visual">
-              <img src="assets/finishes/warm-stone.jpg" width="826" height="1800" loading="lazy" alt="Warm Stone ფაქტურის ახლო კადრი">
+              <img src="assets/web/warm-stone.webp" width="826" height="1800" loading="lazy" alt="Warm Stone ფაქტურის ახლო კადრი">
               <blockquote>„შეფასებისთვის საკმარისია მ², ლოკაცია და 2–4 ფოტო.“</blockquote>
             </div>
           </div>
           <div class="process-list">
-            <article class="process-step reveal"><span class="num">01</span><div><h3>კონსულტაცია და ფოტოები</h3><p>ფორმით მოგვწერეთ მოცულობა, ლოკაცია და მდგომარეობა; 2–4 ფოტო Messenger-ში გამოგზავნისას მიუთითეთ იგივე სახელი და ტელეფონი, რაც ფორმაში.</p></div></article>
-            <article class="process-step reveal"><span class="num">02</span><div><h3>უფასო ადგილზე შეფასება</h3><p>ვაზუსტებთ საფუძველს, სამუშაოს მოცულობასა და მზადყოფნას. ტექნიკური ვიზიტი უმეტეს შემთხვევაში აუცილებელია და უფასოა.</p></div></article>
-            <article class="process-step reveal"><span class="num">03</span><div><h3>წერილობითი შეთავაზება</h3><p>ვადასტურებთ ფასს, მომზადებასა და ვადას; შეთავაზება, ჩვეულებრივ, მოქმედებს 5–10 დღე.</p></div></article>
-            <article class="process-step reveal"><span class="num">04</span><div><h3>ნიმუში და დამტკიცება</h3><p>ვამზადებთ დაახლოებით 0.5 მ² MDF ნიმუშს Vechro/Caparol-ის ფერის მიხედვით; წერილობითი დამტკიცება არის საბოლოო ორიენტირი.</p></div></article>
-            <article class="process-step reveal"><span class="num">05</span><div><h3>შეთანხმება, 50% ავანსი და შესრულება</h3><p>დამტკიცების შემდეგ ვყიდულობთ მასალას და ვიწყებთ სამუშაოს; დარჩენილი 50% გადაიხდება დასრულებისას. გაუქმების ან თარიღის შეცვლის შედეგი დამოკიდებულია უკვე შეძენილ მასალაზე, შესრულებულ სამუშაოსა და წერილობით შეთანხმებაზე.</p></div></article>
+            <details class="process-step reveal" open><summary><span class="num">01</span><h3>კონსულტაცია და ფოტოები</h3></summary><p>ფორმით მოგვწერეთ მოცულობა, ლოკაცია და მდგომარეობა; 2–4 ფოტო Messenger-ში გამოგზავნისას მიუთითეთ იგივე სახელი და ტელეფონი, რაც ფორმაში.</p></details>
+            <details class="process-step reveal" open><summary><span class="num">02</span><h3>უფასო ადგილზე შეფასება</h3></summary><p>ვაზუსტებთ საფუძველს, სამუშაოს მოცულობასა და მზადყოფნას. ტექნიკური ვიზიტი უმეტეს შემთხვევაში აუცილებელია და უფასოა.</p></details>
+            <details class="process-step reveal" open><summary><span class="num">03</span><h3>წერილობითი შეთავაზება</h3></summary><p>ვადასტურებთ ფასს, მომზადებასა და ვადას; შეთავაზება, ჩვეულებრივ, მოქმედებს 5–10 დღე.</p></details>
+            <details class="process-step reveal" open><summary><span class="num">04</span><h3>ნიმუში და დამტკიცება</h3></summary><p>ვამზადებთ დაახლოებით 0.5 მ² MDF ნიმუშს Vechro/Caparol-ის ფერის მიხედვით; წერილობითი დამტკიცება არის საბოლოო ორიენტირი.</p></details>
+            <details class="process-step reveal" open><summary><span class="num">05</span><h3>შეთანხმება, 50% ავანსი და შესრულება</h3></summary><p>დამტკიცების შემდეგ ვყიდულობთ მასალას და ვიწყებთ სამუშაოს; დარჩენილი 50% გადაიხდება დასრულებისას. გაუქმების ან თარიღის შეცვლის შედეგი დამოკიდებულია უკვე შეძენილ მასალაზე, შესრულებულ სამუშაოსა და წერილობით შეთანხმებაზე.</p></details>
           </div>
         </div>
       </div>
@@ -735,10 +908,13 @@
             <div class="field-group">
               <label for="calcType">ზედაპირი</label>
               <select class="field" id="calcType">
-                <option value="90" data-project="wall">კედელი — საბაზო 90₾/მ²</option>
-                <option value="140" data-project="floor">იატაკი — საბაზო 140₾/მ²</option>
-                <option value="140" data-project="wet_area">აბაზანა / საშხაპე — საბაზო 140₾/მ²</option>
+                <option value="100" data-project="wall">კედელი — საბაზო 100₾/მ²</option>
+                <option value="wall-prepared" data-rate="140" data-project="wall">კედელი გასწორებით, სატენით და პროფილებით — 140₾/მ²</option>
+                <option value="160" data-project="floor">იატაკი — 160₾/მ²</option>
+                <option value="220" data-project="floor">იატაკი თვითსწორებით — 220₾/მ²</option>
+                <option value="140" data-project="wet_area">სველი ზონის კედელი — 140₾/მ²</option>
                 <option value="140" data-project="ceiling">ჭერი (შერჩევითად) — საბაზო 140₾/მ²</option>
+                <option value="ceiling-prepared" data-rate="180" data-project="ceiling">ჭერი გასწორებით, სატენით და პროფილებით — 180₾/მ²</option>
               </select>
             </div>
             <div class="field-group full">
@@ -748,12 +924,13 @@
           </div>
           <div class="estimate-result" aria-live="polite">
             <span>სავარაუდო საწყისი ბიუჯეტი</span>
-            <strong id="calcTotal">2,700₾-დან</strong>
-            <small id="calcSummary">30 მ² × 90₾ · მოქმედებს 2,500₾-ის პროექტის მინიმუმი</small>
+            <strong id="calcTotal">3,000₾-დან</strong>
+            <small id="calcSummary">30 მ² × 100₾ · მოქმედებს 2,500₾-ის პროექტის მინიმუმი</small>
           </div>
           <p class="privacy-note">DECON ART ამ ეტაპზე არ არის დღგ-ის გადამხდელი, ამიტომ მითითებულ ფასს დღგ არ ემატება. კალკულატორი არ ითვლის მომზადებას, ჰიდროიზოლაციას, რთულ დეტალს ან სიმაღლეზე მუშაობას. ფართობი ითვლება ნეტო პრინციპით: ღიობები აკლდება, გარდა იმ შემთხვევისა, როცა მუშავდება მათი გვერდები/ნაპირები.</p>
+          <p class="pay-note"><i data-drawing="calendar"></i><span><strong>გსურთ განვადება ან ნაწილ-ნაწილ?</strong> მონიშნეთ მოთხოვნაში. პირობებსა და თვიურ თანხას ბანკი ადასტურებს.</span></p>
           <div class="estimate-actions">
-            <a class="button button-light" href="#contact" id="useEstimate">ამ მონაცემებით მოთხოვნა</a>
+            <a class="button button-light" href="#leadForm" id="useEstimate">ამ ფასის გაგზავნა</a>
             <a class="button button-secondary" href="https://m.me/61588337703082" target="_blank" rel="noopener">ფოტოების გაგზავნა</a>
           </div>
         </div>
@@ -767,11 +944,12 @@
         <div class="faq-layout">
           <p class="faq-aside reveal">ფასი და შედეგი იწყება სწორი საფუძვლით. ქვემოთ არის მთავარი პირობები — საბოლოო შეთავაზება უპირატესია, თუ ობიექტს განსხვავებული მოთხოვნა აქვს.</p>
           <div class="faq-list reveal">
-            <details><summary>რა ღირს და რა არის მინიმალური პროექტი?</summary><p>საორიენტაციო საბაზო ფასები: კედელი — 90₾/მ²-დან; იატაკი, აბაზანა, საშხაპე და შერჩევითი ჭერი — 140₾/მ²-დან; რკინის კარი — 1,200₾/ც-დან; პლინტუსი — 30₾/გრძ.მ-დან. კიბე, რთული დეტალი და სიმაღლე ინდივიდუალურად ფასდება. ზედაპირის მომზადება საშუალოდ 25₾/მ², ჰიდროიზოლაცია — საორიენტაციოდ 30₾/მ². მინიმუმი: 30 მ² ან 2,500₾. DECON ART ამ ეტაპზე არ არის დღგ-ის გადამხდელი, ამიტომ მითითებულ ფასებს დღგ არ ემატება.</p></details>
+            <details><summary>რა ღირს და რა არის მინიმალური პროექტი?</summary><p>საორიენტაციო საბაზო ფასები: კედელი — 100₾/მ²-დან, გასწორებით, სატენითა და კუთხის პროფილების მონტაჟით 140₾/მ²; იატაკი — 160₾/მ², თვითსწორებით — 220₾/მ² მასალით; სველი კედელი და შერჩევითი ჭერი — 140₾/მ²-დან; რკინის კარი — 950₾/ც-დან, ორივე მხარე 1,450₾, ფარული კარი 320₾ თითო მხარე; პლინტუსი — 30₾/გრძ.მ-დან. კიბე, რთული დეტალი და სიმაღლე ინდივიდუალურად ფასდება. კედელსა და ჭერზე სატენი და კუთხის პროფილების მონტაჟი 25₾/მ², სრული გასწორება მასალით 40₾/მ², ჰიდროიზოლაცია მასალით — 60₾/მ². მინიმუმი: 30 მ² ან 2,500₾. DECON ART ამ ეტაპზე არ არის დღგ-ის გადამხდელი, ამიტომ მითითებულ ფასებს დღგ არ ემატება.</p></details>
             <details><summary>რა შედის სტანდარტულ ფასში?</summary><p>მიკროცემენტის სისტემის მასალა და სამუშაო, გრუნტი, საბაზო და საბოლოო ფენები, ფაქტურა, დამუშავება და დამცავი საფარი; იატაკზე ბადე საჭიროებისას; სტანდარტული კუთხეები, ნიშები, სვეტები, ღიობები და გადასვლები. ასევე მასალის მიწოდება თბილისში და დაახლოებით 20 კმ რადიუსში (განსაკუთრებული გარემოების გარდა), სამუშაო ზონის საბაზისო დაცვა და ჩვენი ნარჩენების მოწესრიგება.</p></details>
-            <details><summary>რა ფასდება ცალკე?</summary><p>ზედაპირის გაწმენდა, დემონტაჟი და ნარჩენების გატანა; ბზარის შეკეთება, გასწორება და ფინალური შპაკლი; ჰიდროიზოლაცია, ხარაჩო/სიმაღლე და სპეციალური მოწყობილობა; არასტანდარტული გეომეტრია ან დამატებული სამუშაო; მძიმე ავეჯის გადაადგილება; გენერალური დასუფთავება; სტიაჟკა და თვითსწორებადი იატაკი.</p></details>
+            <details><summary>რა ფასდება ცალკე?</summary><p>დემონტაჟს არ ვასრულებთ. ჩვენი სამუშაოს ნარჩენები თავად გაგვაქვს. ცალკე ფასდება შპალერის მოხსნა, ბზარის შეკეთება, პაკეტის მიღმა გასწორება და ფინალური შპაკლი; ჰიდროიზოლაცია, ხარაჩო/სიმაღლე და სპეციალური მოწყობილობა; არასტანდარტული გეომეტრია ან დამატებული სამუშაო; მძიმე ავეჯის გადაადგილება; გენერალური დასუფთავება; სტიაჟკა და თვითსწორება (თუ პაკეტში არ შედის).</p></details>
             <details><summary>როგორი უნდა იყოს ზედაპირი?</summary><p>მყარი, მშრალი, სუფთა და სტაბილური. კედელი უნდა იყოს სწორად, სამღებროდ მომზადებული; იატაკი — მყარი, სწორი ცემენტის ბაზაზე; ჭერი — ფინალურად დაშპაკლული და სამღებროდ გამზადებული. არსებულ ფილასა და სხვა საფუძვლებზე ვმუშაობთ მხოლოდ ტექნიკური შეფასების შემდეგ. აქტიური ნესტი, გაჟონვა, მოძრავი ბზარი ან სუსტი საფუძველი ჯერ უნდა გამოსწორდეს.</p></details>
-            <details><summary>სველი ზონა, დრო და გამოყენება</summary><p>აბაზანასა და საშხაპეში ჰიდროიზოლაციას, როგორც წესი, კლიენტი უზრუნველყოფს; საჭიროებისას ვასრულებთ აკრილ-ცემენტოვან სისტემას დამატებით. 30–50 მ² სტანდარტული პროექტი დაახლოებით 7–10 დღეა; ობიექტის პირობებმა ვადა შეიძლება შეცვალოს. კლიენტი უზრუნველყოფს წყალს, ელექტროენერგიასა და თავისუფალ სამუშაო სივრცეს. პარალელური ხელოსნები დაიშვებიან მხოლოდ მაშინ, თუ არ ქმნიან მტვერს, ნესტს, მოძრაობას ან სამუშაო ეტაპების დარღვევას. საბოლოო ფენიდან მსუბუქი გადაადგილება — არაუადრეს 24 საათისა; სრული დატვირთვა და წყალი მხოლოდ გუნდის დადასტურების შემდეგ.</p></details>
+            <details><summary>სველი ზონა, დრო და გამოყენება</summary><p><a href="menu.html#bath">ჩაშენებული აბაზანა საშხაპის ფასს 6 400 ₾-ს უმატებს.</a> ამ თანხაში შედის თავად აბაზანის ჰიდროიზოლაცია. ოთახის კედლებსა და იატაკზე მას კლიენტი უზრუნველყოფს ან ცალკე შეთანხმებით ჩვენ ვასრულებთ. 30–50 მ² სტანდარტული პროექტი დაახლოებით 7–10 დღეა; ობიექტის პირობებმა ვადა შეიძლება შეცვალოს. კლიენტი უზრუნველყოფს წყალს, ელექტროენერგიასა და თავისუფალ სამუშაო სივრცეს. პარალელური ხელოსნები დაიშვებიან მხოლოდ მაშინ, თუ არ ქმნიან მტვერს, ნესტს, მოძრაობას ან სამუშაო ეტაპების დარღვევას. საბოლოო ფენიდან მსუბუქი გადაადგილება — არაუადრეს 24 საათისა; სრული დატვირთვა და წყალი მხოლოდ გუნდის დადასტურების შემდეგ.</p></details>
+            <details><summary>შეიძლება განვადებით გადახდა?</summary><p>მონიშნეთ „განვადება“ ან „ნაწილ-ნაწილ“ მოთხოვნაში. ზუსტი ფასის შეთანხმების შემდეგ გაჩვენებთ ხელმისაწვდომ ვარიანტებს. განვადების დამტკიცებას, თვიურ თანხასა და პირობებს ბანკი წყვეტს.</p></details>
             <details><summary>როგორ მტკიცდება ფერი და ფაქტურა?</summary><p>Vechro ან Caparol-ის მიხედვით ვამზადებთ დაახლოებით 0.5 მ² MDF ნიმუშს 2–5 სამუშაო დღეში. ღირებულებაა 150₾ და დადასტურებულ შეკვეთას აკლდება; უარის შემთხვევაში თანხა არ ბრუნდება. შედის მაქსიმუმ ორი კორექტირება. დამტკიცება ხდება წერილობით. ხელით შესრულებული ფაქტურა ყოველთვის ინდივიდუალურია — საბოლოო ორიენტირი დამტკიცებული ნიმუშია.</p></details>
             <details><summary>როგორ ხდება ჩაბარება და შესაძლო შეკეთება?</summary><p>დასრულება დასტურდება წერილობითი შეტყობინებით; მიღება-ჩაბარების აქტი ფორმდება მხოლოდ ცალკე შეთანხმებით. ლოკალური შეკეთება შესაძლებელია ინდივიდუალური შეფასებით, თუმცა ტონისა და ფაქტურის ზუსტი დამთხვევა ყოველთვის ვერ გარანტირდება. ფერისა და სისტემის ინფორმაციას ვინახავთ, დარჩენილი მასალა კი კლიენტთან არ რჩება.</p></details>
             <details><summary>მოვლა, პრეტენზია და გარანტია</summary><p>მოერიდეთ აბრაზიულ ღრუბელს, ძლიერ მჟავა/ტუტე საშუალებებს და მექანიკურ დაზიანებას. ფიქსირებული სტანდარტული კომერციული გარანტია არ მოქმედებს, თუ ინდივიდუალურ შეთავაზებაში წერილობით სხვა რამ არ არის მითითებული; ეს არ ზღუდავს მომხმარებლის კანონით მინიჭებულ უფლებებს. პრეტენზიისთვის დაგვიკავშირდით ტელეფონით ან Messenger-ით — მიზეზის დასადგენად თითოეულ შემთხვევას ადგილზე ვაფასებთ. კომერციული გარანტია არ ვრცელდება შენობის მოძრაობით გამოწვეულ ბზარზე, ნესტზე/გაჟონვაზე, დარტყმაზე, არასწორ ქიმიაზე, მესამე პირის ჩარევასა და ბუნებრივ ცვეთაზე.</p></details>
@@ -785,38 +963,62 @@
         <div>
           <p class="eyebrow reveal">დავიწყოთ შეფასებით</p>
           <h2 class="section-title reveal">თქვენი სივრცე.<br><em>ჩვენი შემდეგი ფაქტურა.</em></h2>
-          <p class="section-copy reveal">შეავსეთ ფორმა — ფოტოები და ახლო ხედები კი გამოგვიგზავნეთ Messenger-ში იმავე სახელისა და ტელეფონის მითითებით. შემდეგ ვგეგმავთ უფასო ადგილზე შეფასებას.</p>
+          <p class="section-copy reveal">სამი პასუხი საკმარისია. ფოტოები გამოგვიგზავნეთ Messenger-ში იმავე სახელითა და ტელეფონით. შემდეგ ვგეგმავთ უფასო ადგილზე შეფასებას.</p>
           <div class="contact-links reveal">
-            <a class="contact-link" href="tel:+995577789990"><span class="contact-link-icon" aria-hidden="true">☎</span><span>ტელეფონი<strong>+995 577 789 990</strong></span></a>
+            <a class="contact-link" href="tel:+995577789990"><span class="contact-link-icon" aria-hidden="true"><i data-drawing="phone"></i></span><span>ტელეფონი<strong>+995 577 789 990</strong></span></a>
             <a class="contact-link" href="https://m.me/61588337703082" target="_blank" rel="noopener"><span class="contact-link-icon" aria-hidden="true">↗</span><span>Messenger<strong>Deconart•დეკონარტ</strong></span></a>
             <div class="contact-link"><span class="contact-link-icon" aria-hidden="true">⌖</span><span>მისამართი<strong>თბილისი, იოსელიანის ქ. 107</strong></span></div>
           </div>
         </div>
 
-        <form class="lead-form reveal" name="project-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+        <form id="leadForm" class="lead-form reveal" name="project-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="project-request">
           <input type="hidden" name="estimated_rate" id="leadRate" value="">
           <input type="hidden" name="estimated_total" id="leadTotal" value="">
           <p hidden><label>არ შეავსოთ: <input name="bot-field"></label></p>
-          <h3>შეფასების მოთხოვნა</h3>
-          <p>პირველადი შეფასებისთვის შეავსეთ ყველა აუცილებელი ველი; თუ რამე ჯერ არ იცით, მიუთითეთ „არ ვიცი“.</p>
-          <div class="form-grid">
-            <div class="field-group"><label for="leadName">სახელი</label><input class="field" id="leadName" name="name" autocomplete="name" required></div>
-            <div class="field-group"><label for="leadPhone">ტელეფონი</label><input class="field" id="leadPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+995" required></div>
-            <div class="field-group"><label for="leadSpace">ობიექტის ტიპი</label><select class="field" id="leadSpace" name="space_type" required><option value="">აირჩიეთ</option><option value="residential">საცხოვრებელი</option><option value="commercial">კომერციული</option><option value="other">სხვა</option></select></div>
-            <div class="field-group"><label for="leadProject">რითი ხართ დაინტერესებული?</label><select class="field" id="leadProject" name="project_type" required><option value="">აირჩიეთ</option><option value="wall">კედელი</option><option value="floor">იატაკი</option><option value="wet_area">აბაზანა / საშხაპე</option><option value="ceiling">ჭერი</option><option value="stairs">კიბე</option><option value="skirting">პლინტუსი</option><option value="iron_door">რკინის კარი</option><option value="custom">ავეჯი / არასტანდარტული ზედაპირი</option><option value="table_interest">მიკროცემენტის მაგიდა — პირველი გამოშვება</option></select></div>
-            <div class="field-group"><label for="leadArea">მოცულობა / ზომები</label><input class="field" id="leadArea" name="project_quantity" type="text" placeholder="მაგ. 30 მ², 12 გრძ.მ ან 1 კარი" required></div>
-            <div class="field-group full"><label for="leadLocation">ლოკაცია</label><input class="field" id="leadLocation" name="location" autocomplete="street-address" placeholder="უბანი / მისამართი" required></div>
-            <div class="field-group"><label for="leadSubstrate">არსებული საფუძველი</label><input class="field" id="leadSubstrate" name="current_substrate" placeholder="მაგ. შპაკლი, ბეტონი, ფილა ან არ ვიცი" required></div>
-            <div class="field-group"><label for="leadStart">სასურველი დაწყება</label><input class="field" id="leadStart" name="desired_start" placeholder="მაგ. ოქტომბრის დასაწყისი ან არ ვიცი" required></div>
-            <div class="field-group full"><label for="leadFinish">სასურველი ფერი / ფაქტურა</label><input class="field" id="leadFinish" name="desired_finish" placeholder="მაგ. Warm Stone, ღია ტონი ან არ ვიცი" required></div>
-            <div class="field-group full"><label for="leadIssues">ცნობილი პრობლემა</label><input class="field" id="leadIssues" name="known_issues" placeholder="ნესტი, ბზარი, გაჟონვა, არ არის ან არ ვიცი" required></div>
-            <div class="field-group full"><label for="leadNote">შეტყობინება</label><textarea class="field" id="leadNote" name="message" placeholder="დეტალი, სასურველი ფაქტურა ან შეკითხვა"></textarea></div>
+          <h3>მიიღეთ სავარაუდო ფასი</h3>
+          <p>აირჩიეთ სივრცე, მიუთითეთ ფართობი და დაგვიტოვეთ ნომერი. გაგზავნის შემდეგ ჩამოტვირთავთ სრულ ფასების მენიუს (PDF).</p>
+          <div class="step"><span class="step-title" id="stepSpace"><b>1</b> რა გაინტერესებთ?</span>
+            <div class="chips" id="projectChips" role="group" aria-labelledby="stepSpace">
+              <button type="button" data-value="wall" aria-pressed="false"><i data-drawing="vertical"></i>კედელი</button>
+              <button type="button" data-value="floor" aria-pressed="false"><i data-drawing="floor"></i>იატაკი</button>
+              <button type="button" data-value="wet_area" aria-pressed="false"><i data-drawing="shower"></i>აბაზანა</button>
+              <button type="button" data-value="ceiling" aria-pressed="false"><i data-drawing="ceiling"></i>ჭერი</button>
+              <button type="button" data-value="iron_door" aria-pressed="false"><i data-drawing="door"></i>კარი</button>
+              <button type="button" data-value="custom" aria-pressed="false"><i data-drawing="palette"></i>სხვა</button>
+            </div>
+            <div class="project-select"><label for="leadProject">სხვა ვარიანტები</label><select class="field" id="leadProject" name="project_type"><option value="">აირჩიეთ</option><option value="wall">კედელი</option><option value="floor">იატაკი</option><option value="wet_area">აბაზანა / საშხაპე</option><option value="ceiling">ჭერი</option><option value="stairs">კიბე</option><option value="skirting">პლინტუსი</option><option value="iron_door">რკინის კარი</option><option value="custom">ავეჯი / არასტანდარტული ზედაპირი</option><option value="table_interest">მიკროცემენტის მაგიდა — პირველი გამოშვება</option></select></div>
+            <p class="field-error" id="projectError" role="alert"></p>
           </div>
+          <div class="step"><label class="step-title" for="leadArea"><b>2</b> დაახლოებით რამდენი მ² ან ცალი?</label>
+            <div class="area-row"><input class="field" id="leadArea" name="project_quantity" type="text" inputmode="decimal" placeholder="მაგ. 30" required><button type="button" id="areaUnknown">არ ვიცი</button></div>
+            <p class="lead-price" id="leadPrice" aria-live="polite"></p>
+          </div>
+          <div class="step"><span class="step-title"><b>3</b> სად დაგირეკოთ?</span>
+            <div class="form-grid">
+            <div class="field-group"><label for="leadPhone">ტელეფონი</label><input class="field" id="leadPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="5XX XX XX XX" required></div>
+            <div class="field-group"><label for="leadName">სახელი</label><input class="field" id="leadName" name="name" autocomplete="name" required></div>
+            </div>
+          </div>
+          <fieldset class="pay-pick"><legend>როგორ გსურთ გადახდა? <small>სურვილისამებრ</small></legend>
+            <label><input type="radio" name="payment_preference" value="full"><span>ერთიანად</span></label>
+            <label><input type="radio" name="payment_preference" value="bog_part_by_part"><span>ნაწილ-ნაწილ</span></label>
+            <label><input type="radio" name="payment_preference" value="installment"><span>განვადება</span></label>
+          </fieldset>
+          <details class="more-fields"><summary>დეტალების დამატება <small>სურვილისამებრ · უფრო ზუსტი ფასისთვის</small></summary><div class="form-grid">
+            <div class="field-group"><label for="leadSpace">ობიექტის ტიპი</label><select class="field" id="leadSpace" name="space_type"><option value="">აირჩიეთ</option><option value="residential">საცხოვრებელი</option><option value="commercial">კომერციული</option><option value="other">სხვა</option></select></div>
+            <div class="field-group full"><label for="leadLocation">ლოკაცია</label><input class="field" id="leadLocation" name="location" autocomplete="street-address" placeholder="უბანი / მისამართი"></div>
+            <div class="field-group"><label for="leadSubstrate">არსებული საფუძველი</label><input class="field" id="leadSubstrate" name="current_substrate" placeholder="მაგ. შპაკლი, ბეტონი, ფილა"></div>
+            <div class="field-group"><label for="leadStart">სასურველი დაწყება</label><input class="field" id="leadStart" name="desired_start" placeholder="მაგ. ოქტომბრის დასაწყისი"></div>
+            <div class="field-group full"><label for="leadFinish">სასურველი ფერი / ფაქტურა</label><input class="field" id="leadFinish" name="desired_finish" placeholder="მაგ. Warm Stone, ღია ტონი"></div>
+            <div class="field-group full"><label for="leadIssues">ცნობილი პრობლემა</label><input class="field" id="leadIssues" name="known_issues" placeholder="ნესტი, ბზარი, გაჟონვა"></div>
+            <div class="field-group full"><label for="leadNote">შეტყობინება</label><textarea class="field" id="leadNote" name="message" placeholder="დეტალი, სასურველი ფაქტურა ან შეკითხვა"></textarea></div>
+          </div></details>
           <div class="form-foot">
             <span class="privacy-note">ფორმის გაგზავნით გვაძლევთ უფლებას დაგიკავშირდეთ ამ მოთხოვნასა და შესაძლო პროექტთან დაკავშირებით.</span>
-            <button class="button button-terra" type="submit">მოთხოვნის გაგზავნა <span aria-hidden="true">→</span></button>
+            <button class="button button-terra" type="submit">ფასის მიღება <span aria-hidden="true">→</span></button>
           </div>
+          <p class="field-error" id="previewNote" role="status"></p>
           <details class="privacy-note"><summary>როგორ ვიყენებთ თქვენს მონაცემებს</summary><p>მონაცემთა კონტროლიორია DECON ART, თბილისი, იოსელიანის ქ. 107, +995 577 789 990. ინფორმაციას ვიყენებთ მხოლოდ მოთხოვნაზე პასუხის, შეთავაზებისა და შესაძლო პროექტის მართვისთვის; ფორმას ტექნიკურად ამუშავებს ჩვენი ჰოსტინგი Netlify, ხოლო Messenger-ში გაგზავნილ მასალას — Meta. მონაცემებს ვინახავთ მხოლოდ მოთხოვნის/ხელშეკრულების მართვისა და კანონით გათვალისწინებული ვალდებულებებისთვის საჭირო პერიოდით და არ ვყიდით. მონაცემებზე წვდომის, შესწორების, წაშლის, დამუშავების შეზღუდვის ან პრეტენზიისთვის დაგვიკავშირდით ტელეფონით ან Messenger-ით. აუცილებელი ინფორმაციის გარეშე შეფასებას ვერ მოვამზადებთ.</p></details>
         </form>
       </div>
@@ -825,16 +1027,16 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <a class="footer-brand" href="#top"><img src="assets/brand/deconart-logo.png" width="900" height="365" loading="lazy" alt="DECON ART"></a>
-      <div class="footer-links"><a href="tel:+995577789990">+995 577 789 990</a><a href="https://www.facebook.com/profile.php?id=61588337703082" target="_blank" rel="noopener">Facebook</a><a href="#contact">შეფასება / პრეტენზია</a><span>DECON ART · თბილისი · 2026</span></div>
+      <a class="footer-brand" href="#top"><img src="assets/brand/deconart-logo.webp" width="450" height="182" loading="lazy" alt="DECON ART"></a>
+      <div class="footer-links"><a href="tel:+995577789990">+995 577 789 990</a><a href="https://www.facebook.com/profile.php?id=61588337703082" target="_blank" rel="noopener">Facebook</a><a href="#contact">შეფასება / პრეტენზია</a><span>DECON ART · თბილისი · 2027</span></div>
     </div>
   </footer>
 
   <div class="floating-actions" aria-label="სწრაფი კონტაქტი">
-    <a class="float-button secondary" href="tel:+995577789990" aria-label="დარეკვა">☎</a>
+    <a class="float-button secondary" href="tel:+995577789990" aria-label="დარეკვა"><i data-drawing="phone"></i></a>
     <a class="float-button" href="https://m.me/61588337703082" target="_blank" rel="noopener" aria-label="Messenger-ში მოწერა">↗</a>
   </div>
-  <div class="mobile-cta"><a class="button button-terra" href="#contact">შეფასების მოთხოვნა</a><a class="call-mini" href="tel:+995577789990" aria-label="დარეკვა">☎</a></div>
+  <div class="mobile-cta"><a class="button button-terra" href="#leadForm">მიიღეთ ფასი</a><a class="call-mini" href="tel:+995577789990" aria-label="დარეკვა"><i data-drawing="phone"></i></a></div>
 
   <dialog class="color-dialog" id="colorDialog" aria-labelledby="colorDialogTitle">
     <div class="color-dialog-content">
@@ -963,6 +1165,10 @@
       }
     });
 
+    if (matchMedia('(max-width:720px)').matches) {
+      document.querySelectorAll('.process-step').forEach((step, i) => { step.open = i === 0; });
+      document.querySelectorAll('a[href="#estimate"]').forEach(a => { a.href = '#leadForm'; });
+    }
     const revealElements = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const revealObserver = new IntersectionObserver((entries) => {
@@ -988,7 +1194,7 @@
     const leadTotal = document.getElementById('leadTotal');
 
     function updateEstimate() {
-      const rate = Number(calcType.value);
+      const rate = Number(calcType.selectedOptions[0].dataset.rate || calcType.value);
       const area = Math.max(Number(calcArea.value) || 0, 0);
       const total = Math.max(rate * area, 2500);
       calcTotal.textContent = `${total.toLocaleString('ka-GE')}₾-დან`;
@@ -999,7 +1205,7 @@
 
     document.getElementById('useEstimate').addEventListener('click', () => {
       const selected = calcType.options[calcType.selectedIndex];
-      const rate = Number(calcType.value);
+      const rate = Number(calcType.selectedOptions[0].dataset.rate || calcType.value);
       const area = Math.max(Number(calcArea.value) || 0, 0);
       leadProject.value = selected.dataset.project;
       leadArea.value = String(area);
@@ -1021,5 +1227,76 @@
       });
     });
   </script>
+<script src="assets/brand/icons.js"></script>
+<script>
+(() => {
+ const draw=window.DeconIcons.icon;
+ document.querySelectorAll('[data-drawing]').forEach(el=>el.outerHTML=draw(el.dataset.drawing));
+ const buttons=[...document.querySelectorAll('#sageLab button')];
+ const captions=['ღია ტონი · ვიზუალიზაცია','მიკროცემენტი · რეალური ნიმუში','ხორკლიანი · ვიზუალიზაცია'];
+ buttons.forEach((btn,i)=>{
+   btn.querySelector('span').insertAdjacentHTML('afterbegin',draw(btn.dataset.icon));
+   btn.onclick=()=>{
+    buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===btn)));
+    document.getElementById('sageCaption').textContent=captions[i];
+    document.querySelectorAll('.hero-price[data-room]').forEach(a=>a.href='menu.html#'+a.dataset.room+'?sage='+i);
+   };
+ });
+})();
+</script>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ // rooms in the hero
+ const stage=$('roomImage'),picks=[...document.querySelectorAll('#roomPicks button')];
+ picks.forEach(btn=>btn.onclick=()=>{
+  picks.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  const {img,room,name}=btn.dataset;
+  stage.classList.add('is-loading');stage.onload=()=>stage.classList.remove('is-loading');
+  stage.srcset='assets/web/'+img+'-s.webp 760w, assets/web/'+img+'.webp 1400w';stage.src='assets/web/'+img+'.webp';
+  stage.alt=name+' — ვიზუალიზაცია';$('roomName').textContent=name;$('roomPrice').href='menu.html#'+room;
+  if(stage.complete)stage.classList.remove('is-loading');
+ });
+ // real photo / visualization
+ $('compareRange').oninput=e=>$('compareBox').style.setProperty('--cut',e.target.value+'%');
+ // short lead form: base rates are the same as in the calculator above
+ const rates={wall:100,floor:160,wet_area:140,ceiling:140};
+ const project=$('leadProject'),area=$('leadArea'),phone=$('leadPhone'),price=$('leadPrice'),unknown=$('areaUnknown');
+ const chips=[...document.querySelectorAll('#projectChips button')];
+ const gel=n=>Math.round(n).toLocaleString('ka-GE')+' ₾';
+ const sizeOf=()=>{const m=area.value.trim().replace(',','.').match(/^(\d+(?:\.\d+)?)\s*(?:მ²|მ2|მ|m2|m²)?$/);return m?Number(m[1]):0};
+ function paint(){
+  const shown=chips.some(c=>c.dataset.value===project.value)?project.value:project.value?'custom':'';
+  chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.value===shown)));
+  unknown.setAttribute('aria-pressed',String(area.value==='არ ვიცი'));
+  if(project.value)$('projectError').textContent='';
+  const rate=rates[project.value],m2=sizeOf();price.replaceChildren();
+  if(rate&&m2>0){
+   const total=Math.max(rate*m2,2500),big=document.createElement('strong');big.textContent=gel(total)+'-დან';
+   price.append('სავარაუდო საწყისი ფასი',big,m2+' მ² × '+rate+' ₾'+(rate*m2<2500?' · მოქმედებს მინიმუმი 2,500 ₾':'')+'. მომზადება და დამატებითი სამუშაო ცალკე ფასდება.');
+   return {rate,total};
+  }
+  if(project.value&&area.value)price.textContent='ზუსტ ფასს დეტალების გაგების შემდეგ გეტყვით.';
+  return null;
+ }
+ const sync=()=>{const q=paint();if(q&&!$('leadTotal').value){$('leadRate').value=q.rate+' GEL/m²';$('leadTotal').value=q.total+' GEL estimate (2500 GEL project minimum)'}};
+ chips.forEach(c=>c.onclick=()=>{project.value=c.dataset.value;project.dispatchEvent(new Event('input'))});
+ unknown.onclick=()=>{area.value='არ ვიცი';area.dispatchEvent(new Event('input'))};
+ [project,area].forEach(el=>el.addEventListener('input',sync));
+ $('useEstimate').addEventListener('click',()=>setTimeout(paint));
+ document.querySelectorAll('a[data-project]').forEach(a=>a.addEventListener('click',()=>setTimeout(paint)));
+ phone.oninput=()=>phone.setCustomValidity('');
+ const form=document.querySelector('.lead-form');
+ form.addEventListener('submit',e=>{
+  if(!project.value){e.preventDefault();$('projectError').textContent='აირჩიეთ, რა გაინტერესებთ.';$('projectChips').scrollIntoView({block:'center'});chips[0].focus({preventScroll:true});return}
+  const n=phone.value.replace(/[\s()\-]/g,'');
+  if(!/^(?:\+?995)?[345]\d{8}$/.test(n)&&!/^\+[1-9]\d{7,14}$/.test(n)){e.preventDefault();phone.setCustomValidity('შეიყვანეთ მოქმედი ტელეფონის ნომერი');phone.reportValidity();return}
+  // Requests are stored by Netlify Forms, so a local copy or preview must not look as if it was sent.
+  if(!/(^|\.)(deconart\.ge|netlify\.app)$/.test(location.hostname)){e.preventDefault();$('previewNote').textContent='ეს სატესტო ვერსიაა: მოთხოვნა არ გაიგზავნა. რეალურ საიტზე აქ გაიხსნება მადლობის გვერდი და PDF მენიუ.'}
+ });
+ // the fixed button must not cover the form
+ if('IntersectionObserver' in window)new IntersectionObserver(([x])=>document.querySelector('.mobile-cta').classList.toggle('is-away',x.isIntersecting)).observe(form);
+})();
+</script>
 </body>
 </html>

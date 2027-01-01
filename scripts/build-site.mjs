@@ -7,6 +7,9 @@ const output = resolve(root, "dist");
 const publicFiles = [
   "index.html",
   "thanks.html",
+  "menu.html",
+  "pay.html",
+  "pay-admin.html",
   "Smartdoor-font.woff2",
   "og.png",
   "robots.txt",

@@ -1,0 +1,23 @@
+<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>გადახდა · DECON ART</title><style>@font-face{font-family:Decon;src:url(Smartdoor-font.woff2) format("woff2");font-display:swap;font-weight:100 900}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:#f3f0e9;color:#121512;font:16px/1.6 Decon,system-ui,sans-serif}main{width:min(440px,100%);padding:28px;border-radius:24px;background:#fffef9;border:1px solid #dcd8ce}img{display:block;width:130px;height:auto;margin-bottom:24px}h1{font-size:25px;line-height:1.25;margin:0 0 8px}.sum{display:block;font-size:42px;line-height:1.2;margin:14px 0}p{margin:10px 0;color:#566055}button,.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;padding:12px;border:0;border-radius:14px;background:#984833;color:#fffef9;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}button:disabled{opacity:.55}.alt{background:#445044}label{display:block;margin-top:14px;font-size:14px}input{width:100%;min-height:50px;margin-top:5px;padding:10px 14px;border:1px solid #bdb9ae;border-radius:12px;font:inherit;background:#fff}small{color:#566055}:focus-visible{outline:3px solid #c66e54;outline-offset:2px}#err{color:#8d2d1c}#out{overflow-wrap:anywhere}</style></head>
+<body><main><a href="/"><img src="assets/brand/deconart-logo.webp" width="450" height="183" alt="DECON ART"></a>
+<div id="box" aria-live="polite"><h1>იტვირთება…</h1></div>
+<a class="b alt" href="tel:+995577789990">დარეკვა · 577 789 990</a></main>
+<script>
+const box=document.getElementById('box'),say=(h,p)=>{box.replaceChildren();const a=document.createElement('h1');a.textContent=h;const b=document.createElement('p');b.textContent=p;box.append(a,b)};
+const call=async(a,token)=>{const r=await fetch('/api/pay/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});return{ok:r.ok,...await r.json()}};
+const errors={expired:['ბმულს ვადა გაუვიდა','დაგვირეკეთ და ახალ ბმულს გამოგიგზავნით.'],off:['ონლაინ გადახდა ჯერ არ არის ჩართული','დაგვირეკეთ და გადახდის სხვა გზას შემოგთავაზებთ.'],bank:['ბანკთან დაკავშირება ვერ მოხერხდა','სცადეთ რამდენიმე წუთში ან დაგვირეკეთ.']};
+const fail=e=>say(...(errors[e]||['ბმული არასწორია','გახსენით ის ბმული, რომელიც DECON ART-მა გამოგიგზავნათ.']));
+(async()=>{
+ const result=new URLSearchParams(location.search).get('r');
+ if(result==='ok')return say('მადლობა!','ბანკმა დაგვაბრუნა საიტზე. გადახდას ბანკის დადასტურების შემდეგ ჩავთვლით მიღებულად.');
+ if(result==='fail')return say('გადახდა არ დასრულდა','შეგიძლიათ თავიდან გახსნათ გამოგზავნილი ბმული.');
+ const token=location.hash.slice(1);if(!token)return fail();
+ try{
+  const d=await call('info',token);if(!d.ok)return fail(d.error);
+  say(d.title,'');const sum=document.createElement('strong');sum.className='sum';sum.textContent=d.amount.toLocaleString('ka-GE')+' ₾';
+  const note=box.querySelector('p');note.textContent='ბანკის გვერდზე აირჩევთ: ბარათი, ნაწილ-ნაწილ ან განვადება. თვიურ თანხას და პირობებს ბანკი გაჩვენებთ.';note.before(sum);
+  const go=document.createElement('button');go.textContent='გაგრძელება საქართველოს ბანკში';box.append(go);
+  go.onclick=async()=>{go.disabled=true;go.textContent='იხსნება…';try{const s=await call('start',token);if(s.redirect)location.href=s.redirect;else fail(s.error)}catch{fail('bank')}};
+ }catch{fail('bank')}
+})();
+</script></body></html>

@@ -1,0 +1,18 @@
+process.env.PAY_LINK_SECRET='t'.repeat(32);process.env.PAY_ADMIN_KEY='admin-test';process.env.BOG_CLIENT_ID='x';process.env.BOG_SECRET_KEY='y';
+const m=await import('../netlify/functions/pay.mjs');const h=m.default;const calls=[];
+globalThis.fetch=async(u,o)=>{calls.push([u,o]);if(String(u).includes('oauth2'))return Response.json({access_token:'T'});return Response.json({id:'1',_links:{redirect:{href:'https://payment.bog.ge/?order_id=1'}}})};
+const post=(a,b,hd={})=>h(new Request('https://deconart.ge/api/pay/'+a,{method:'POST',headers:hd,body:typeof b==='string'?b:JSON.stringify(b)}));
+const ok=(n,c)=>console.log(c?'PASS':'FAIL',n);
+ok('wrong admin key refused',(await post('link',{title:'a',amount:10},{'x-admin-key':'no'})).status===401);
+ok('bad amount refused',(await post('link',{title:'a',amount:-5},{'x-admin-key':'admin-test'})).status===400);
+const l=await (await post('link',{title:'საშხაპე · ავანსი',amount:1875.5},{'x-admin-key':'admin-test'})).json();const t=l.url.split('#')[1];
+const i=await (await post('info',{token:t})).json();ok('info shows signed amount',i.amount===1875.5&&i.title==='საშხაპე · ავანსი');
+const [b,s]=t.split('.');const forged=Buffer.from(JSON.stringify({...JSON.parse(Buffer.from(b,'base64url')),amount:1})).toString('base64url')+'.'+s;
+ok('changed amount refused',(await post('start',{token:forged})).status===400);
+ok('old link refused',(await post('start',{token:m.signLink({title:'a',amount:5},Date.now()-90000000)})).status===410);
+const r=await (await post('start',{token:t,amount:1})).json();await post('start',{token:t});
+const orders=calls.filter(c=>String(c[0]).endsWith('/orders'));const body=JSON.parse(orders[0][1].body);
+ok('bank gets signed amount',r.redirect&&body.purchase_units.total_amount===1875.5);
+ok('same link = same bank order key',orders[0][1].headers['Idempotency-Key']===orders[1][1].headers['Idempotency-Key']&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-a[0-9a-f]{3}-[0-9a-f]{12}$/.test(orders[0][1].headers['Idempotency-Key']));
+ok('false bank message refused',(await post('callback','{"body":{}}',{'callback-signature':'AAAA'})).status===401);
+delete process.env.BOG_SECRET_KEY;ok('off without bank data',(await post('info',{token:t})).status===503);

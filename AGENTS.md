@@ -24,10 +24,10 @@ Read this file before changing the DeconArt website.
 - Primary offer: microcement services for residential and commercial interiors
   in Tbilisi and environs: wall, floor, bathroom/wet area, shower, stair,
   skirting, iron door, and selective ceiling projects.
-- Published rates: wall 90 GEL/m²; floor, bathroom/shower, and selective
-  ceiling 140 GEL/m²; iron door 1,200 GEL/door; skirting 30 GEL/linear m.
-  Standard project minimum: 30 m² or 2,500 GEL. DeconArt is currently not a
-  VAT payer, so VAT is not added to the published prices.
+- New rates in this version (not live until release): wall 100 GEL/m²; floor 160;
+  wet wall and selective ceiling 140; iron door 950 one side / 1,450 both; hidden
+  door 320 per side; skirting 30 GEL/linear m; waterproofing 60. Minimum 30 m² or
+  2,500 GEL. DeconArt is currently not a VAT payer.
 - Furniture and nonstandard surfaces are separate custom projects. Kitchen
   backsplashes are not part of the standard offer.
 - Public address: Tbilisi, Ioseliani St. 107.
@@ -67,3 +67,15 @@ The active Notion project shifts DeconArt toward modern dining and coffee tables
 - `robots.txt`, `sitemap.xml`, and `_headers` are part of the Netlify deployment.
 - Use `npm run dev` (or `python3 -m http.server 4173`) for local preview.
 - Use `npm run check && npm run build` before committing.
+
+## Decon Art icon standard
+
+Use the shared two-tone drawings from assets/brand/icons.js across Decon Art website pages, estimates, menus, PDFs and new branded material. Keep the 36 × 36 grid, rounded strokes and roughly 80% forest green / 20% terracotta accents. Extend the master for missing icons. Run node scripts/brand-icons.mjs with the Deconart Icons brand book directory as its output when changing the library. Preserve the original Forest Sage sample as the reference. Label light and rough previews as visualizations.
+
+## Bank of Georgia payments
+
+`netlify/functions/pay.mjs`, `pay.html` (customer) and `pay-admin.html` (team). The team makes a 24-hour signed link for an agreed amount; the customer chooses card, part-by-part or installment on the bank page. It stays off until Netlify has BOG_CLIENT_ID, BOG_SECRET_KEY, PAY_LINK_SECRET and PAY_ADMIN_KEY. Use DeconArt's own merchant data, never Smart Door's. A link or a return to the site is not proof of payment; check the bank. Run `node scripts/pay-test.mjs` after any change.
+
+## Lead form
+
+Only space, size, phone and name are needed. Everything else is optional. Visitors get the PDF menu on `thanks.html`.
